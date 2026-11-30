@@ -31,6 +31,8 @@ const wait=()=>new Promise(setImmediate);
  assert.match(waiting.nodes['draft-state'].textContent,/2026-11-30.*2026-11-23/);assert.equal(waiting.nodes.nextStart.value,'2026-11-23');
  const errors=h({code:401});await wait();
  assert.notEqual(errors.nodes['draft-state'].textContent,errors.nodes['download-state'].textContent);assert.equal(errors.nodes.download.disabled,true);
+ const alternate=h({names:['2026-11-30.md'],markdown:md.replace(actual,'1. 금주 실적 (11/23 ~ 11/27)').replace(plan,'2. 차주 계획 (11/30 ~ 12/4)')});await wait();
+ assert.match(alternate.nodes.actual.value,/school/);assert.match(alternate.nodes.plan.value,/Test plan/);
  const malformed=h({names:['2026-11-30.md'],markdown:'wrong'});await wait();
  assert.equal(malformed.nodes.download.disabled,true);assert.equal(malformed.nodes.actual.value,'');
  const editing=h({names:['2026-11-30.md']});editing.nodes.actual.value='typing';editing.nodes.actual.events.input();await wait();
