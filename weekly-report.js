@@ -20,7 +20,11 @@ function validate(data){if(!data.actual.trim()||!data.plan.trim())throw Error('�
 async function request(_token,path,options={}){const res=await fetch(API+path,{cache:options.cache||'no-store',headers:{Authorization:'Bearer '+token(),Accept:options.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});if(!res.ok){const e=new Error('GitHub '+res.status);e.status=res.status;throw e}return options.raw?res.text():res.json()}
 function section(markdown,name){
  const headings=Array.from(markdown.matchAll(/^ {0,3}##[ \t]+([^\r\n]+?)[ \t]*\r?$/gm));
- const index=headings.findIndex(match=>match[1].replace(/[ \t]+/g,'').startsWith(name.replace(/[ \t]+/g,'')));
+ const aliases={'주간실적':['주간실적','금주실적','금주추진실적'],'주간계획':['주간계획','차주계획','차주추진계획'],'확인 필요':['확인필요','주요현안']};
+ const index=headings.findIndex(match=>{
+  const heading=match[1].replace(/^\d+[.)][ \t]*/,'').split(/[(:：]/,1)[0].replace(/[ \t]+/g,'').trim();
+  return aliases[name]?.includes(heading);
+ });
  if(index<0)return '';
  return markdown.slice(headings[index].index+headings[index][0].length,headings[index+1]?.index).trim();
 }
