@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --check weekly-report.js && node --check office-layout.js && node test/weekly-hwp.cjs
+      - run: node --check weekly-report.js && node --check office-layout.js && node test/weekly-hwp.cjs && node test/weekly-editor.cjs && node test/hwpx-download.cjs
       - run: python -m pip install olefile==0.47 six==1.17.0 git+https://github.com/mete0r/pyhwp.git@83239f0d3bdf438b2c9f7dcff455a6e841154a39
       - run: sudo apt-get update -qq && sudo apt-get install -y libxml2-utils
       - run: python test/validate-weekly-hwp.py
