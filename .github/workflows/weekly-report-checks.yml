@@ -28,4 +28,3 @@ jobs:
           name: synthetic-weekly-hwp-validation
           path: test-output/
           retention-days: 3
-
